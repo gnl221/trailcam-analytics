@@ -167,3 +167,9 @@ Next steps: establish repo → test GitHub Actions build → real CPU inference 
 - Publish CA only after testing and adding icon/support/release documentation.
 
 This history is a consolidated record, not a byte-for-byte export of the original chat interface. Earlier test results are historical claims; GitHub CI and hardware testing are independent validation.
+
+## 11:31–11:33 AM EST — Source import troubleshooting
+
+Greg asked: “what is the API error and how do we fix it?” The bulk import failed with `TypeError: Cannot read properties of undefined (reading 'tree')` because the connector's simplified commit response omitted the expected nested Git tree metadata. Authentication and permissions were working. Three options were discussed: individual file creation, Git tree import, or native Git push.
+
+Greg chose: “Lets go with Option 1. Please upload the code to the repo”. The individual-file import is being used on main, preserving this history. The GitHub Actions workflow is added last to avoid triggering CI against an incomplete project. The v0.2.0 source is still experimental; real model, Docker build and Coral validation remain separate checks.
