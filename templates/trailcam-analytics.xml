@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>TrailCam-Analytics</Name>
+  <Repository>ghcr.io/gnl221/trailcam-analytics:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gnl221/trailcam-analytics/issues</Support>
+  <Project>https://github.com/gnl221/trailcam-analytics</Project>
+  <Overview>Experimental alpha: SpeciesNet CPU image classification, manual wildlife review, exact duplicate identification and Excel export. LAN only.</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gnl221/trailcam-analytics/main/templates/trailcam-analytics.xml</TemplateURL>
+  <Config Name="Web UI" Target="8080" Default="8080" Mode="tcp" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Trail camera images" Target="/images" Default="/mnt/user/trailcams" Mode="ro" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/trailcams</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/trailcam-analytics" Mode="rw" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/trailcam-analytics</Config>
+  <Config Name="Scan interval (seconds)" Target="SCAN_INTERVAL" Default="60" Mode="" Type="Variable" Display="always" Required="true" Mask="false">60</Config>
+  <Config Name="Inference backend" Target="INFERENCE_BACKEND" Default="speciesnet" Mode="" Type="Variable" Display="always" Required="true" Mask="false">speciesnet</Config>
+  <Config Name="CPU threads" Target="CPU_THREADS" Default="4" Mode="" Type="Variable" Display="always" Required="true" Mask="false">4</Config>
+  <Config Name="Inference batch" Target="INFERENCE_BATCH" Default="32" Mode="" Type="Variable" Display="advanced" Required="true" Mask="false">32</Config>
+  <Config Name="AI confidence threshold" Target="AI_THRESHOLD" Default="0.65" Mode="" Type="Variable" Display="advanced" Required="true" Mask="false">0.65</Config>
+  <Config Name="Country (optional ISO3)" Target="SPECIES_COUNTRY" Default="" Mode="" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Region (optional US state)" Target="SPECIES_REGION" Default="" Mode="" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
